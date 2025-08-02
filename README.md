@@ -27,3 +27,7 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## used links
+https://tanstack.com/query/v5/docs/framework/vue
+https://element-plus.org/

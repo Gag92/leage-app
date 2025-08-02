@@ -2,11 +2,18 @@
 
 import { ref, watch } from 'vue'
 
-import { type Params, type League, useAllQuery } from "@/queries";
+import { type Params, type League, getAll } from "@/queries";
 import Leagues from "@/components/Leagues.vue";
 import SearchBar from "@/components/SearchBar.vue";
+import { useQuery } from "@tanstack/vue-query";
 
-const { data: list, isLoading, isError } = useAllQuery();
+const {
+  data: list,
+} = useQuery({
+  queryKey: ['leagues'],
+  queryFn: getAll,
+  staleTime: 500,
+});
 
 const updatedList = ref<League[]>([]);
 
@@ -29,9 +36,9 @@ watch(list, (val) => {
 
 <template>
   <div class="wrapper">
-    <SearchBar @update="handleUpdate" @reset="handleReset" />
+    <SearchBar @update="handleUpdate" @reset="handleReset"/>
 
-    <Leagues :list="updatedList" />
+    <Leagues :list="updatedList"/>
   </div>
 </template>
 

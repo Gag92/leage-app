@@ -43,15 +43,15 @@ function checkBadge(id: string) {
   <div class="league-wrapper">
     <div v-for="item of list" :key="item.idLeague" @click="checkBadge(item.idLeague)">
       <div class="league-item">
-        <div>{{item.strLeague}}</div>
-        <div>{{item.strSport}}</div>
-        <div>{{item.strLeagueAlternate}}</div>
+        <div>{{ item.strLeague }}</div>
+        <div>{{ item.strSport }}</div>
+        <div>{{ item.strLeagueAlternate }}</div>
 
         <div v-if="selectedId === item.idLeague">
           <div v-if="isFetching">Loading...</div>
           <div v-else-if="isError">Error</div>
           <div v-else-if="badge && badge.strBadge">
-            <img class="image" :src="badge.strBadge" :alt="badge.strSeason" />
+            <img class="image" :src="badge.strBadge" :alt="badge.strSeason"/>
           </div>
         </div>
       </div>
@@ -71,15 +71,18 @@ function checkBadge(id: string) {
 
 .league-item {
   width: 200px;
-  height: 400px;
+  height: 300px;
   background-color: #ebffe5;
   border: 1px solid #e5e5e5;
   border-radius: 4px;
   text-align: center;
   cursor: pointer;
+  padding: 20px;
+
   &:hover {
     background-color: #defcd5;
   }
+
   .image {
     width: 100px;
   }
